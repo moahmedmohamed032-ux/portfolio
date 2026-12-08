@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmed Mohamed | Full Stack Web Developer</title>
-<meta name="description" content="Ahmed Mohamed - Full Stack Web Developer (MERN Stack). Building responsive web applications with React, Node.js, Express.js and MongoDB.">
+<meta name="description" content="Ahmed Mohamed - Full Stack Web Developer (MERN Stack). Building responsive web applications with React, Node.js, Express.js, MongoDB and Firebase, including installable PWAs.">
 <script>
   // Apply the saved theme before first paint so there is no flash of the wrong theme.
   (function () {
@@ -103,7 +103,16 @@
   nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.2s; }
   nav a:hover { color: var(--accent); }
   .nav-right { display: flex; align-items: center; gap: 18px; }
-  @media (max-width: 640px) { nav ul { display: none; } }
+  section { scroll-margin-top: 72px; }
+  @media (max-width: 640px) {
+    nav .container { height: auto; flex-wrap: wrap; padding: 10px 16px; row-gap: 2px; }
+    .nav-right { display: contents; }
+    nav .logo { order: 1; }
+    .theme-toggle { order: 2; margin-left: auto; width: 34px; height: 34px; }
+    nav ul { order: 3; width: 100%; gap: 18px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    nav ul::-webkit-scrollbar { display: none; }
+    nav a { font-size: 0.84rem; white-space: nowrap; }
+  }
 
   /* Theme toggle button */
   .theme-toggle {
@@ -228,6 +237,14 @@
   }
   .status.done { color: var(--green); background: rgba(63, 185, 80, 0.12); border: 1px solid rgba(63, 185, 80, 0.35); }
   .status.wip { color: var(--yellow); background: rgba(210, 153, 34, 0.12); border: 1px solid rgba(210, 153, 34, 0.35); }
+  .status.live { color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); }
+  .card-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 14px; font-size: 0.88rem; font-weight: 600;
+    color: var(--accent); text-decoration: none;
+  }
+  .card-link:hover { text-decoration: underline; }
+  .ar-name { font-family: 'Tajawal', sans-serif; font-weight: 600; font-size: 1.02em; color: var(--accent); unicode-bidi: isolate; }
   .project-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
   .project-card p { color: var(--muted); font-size: 0.93rem; flex-grow: 1; }
   .project-card .tags { margin-top: 18px; }
@@ -353,8 +370,9 @@
     </div>
     <p>Full Stack Web Developer with a background in Management Information Systems and ITI training in Software Fundamentals and the MERN stack. I practice through real projects: responsive web applications built with React, Node.js, Express.js, MongoDB, and GraphQL.</p>
     <p>I'm comfortable with authentication and authorization, CRUD operations, and location-based features, and I have additional experience with PHP and MySQL. Before tech, I worked in real estate, retail, and accounting, so I know how to talk to clients, negotiate, and manage details under pressure.</p>
+    <p>My two most recent builds are deployed and public: FIX-IT, an Arabic-first marketplace that routes home-service requests to nearby technicians, and Alhassala, a money-tracking web app you can install on your phone and open offline.</p>
     <div class="stats">
-      <div class="stat"><div class="num">5</div><div class="lbl">Projects built</div></div>
+      <div class="stat"><div class="num">6</div><div class="lbl">Projects built</div></div>
       <div class="stat"><div class="num">10+</div><div class="lbl">Technologies</div></div>
       <div class="stat"><div class="num">2</div><div class="lbl">ITI trainings</div></div>
     </div>
@@ -385,14 +403,14 @@
       <div class="skill-card">
         <h3>Databases</h3>
         <div class="tags">
-          <span class="tag">MongoDB</span><span class="tag">Mongoose</span><span class="tag">MySQL</span>
+          <span class="tag">MongoDB</span><span class="tag">Mongoose</span><span class="tag">MySQL</span><span class="tag">Firebase</span>
         </div>
       </div>
       <div class="skill-card">
         <h3>Core Concepts</h3>
         <div class="tags">
           <span class="tag">Authentication &amp; Authorization</span><span class="tag">CRUD Operations</span>
-          <span class="tag">Responsive Design</span><span class="tag">Geolocation</span><span class="tag">Docker (Basics)</span>
+          <span class="tag">Responsive Design</span><span class="tag">Geolocation</span><span class="tag">PWA &amp; Service Workers</span><span class="tag">Docker (Basics)</span>
         </div>
       </div>
     </div>
@@ -406,6 +424,15 @@
       <h2>Selected work</h2>
     </div>
     <div class="projects-grid">
+      <article class="project-card">
+        <span class="status live">Live demo</span>
+        <h3>Alhassala <span class="ar-name" dir="rtl" lang="ar">الحصالة</span> &mdash; Money Tracker PWA</h3>
+        <p>Arabic-first (RTL) money tracker built as a React app on Firebase. Keeps wallets (cash, Vodafone Cash, InstaPay, bank), who owes whom, projects, monthly commitments and savings in one place. Installs on the phone as a PWA with an offline app shell and syncs through Firebase. The link is a trial build, so treat anything you enter there as test data.</p>
+        <div class="tags">
+          <span class="tag">React</span><span class="tag">Firebase</span><span class="tag">PWA</span><span class="tag">Service Worker</span>
+        </div>
+        <a class="card-link" href="https://el-hassala--trial-ef26lxbt.web.app" target="_blank" rel="noopener">Try the demo <span aria-hidden="true">&#8599;</span></a>
+      </article>
       <article class="project-card">
         <span class="status done">Completed</span>
         <h3>EduPath - Courses Website</h3>
@@ -440,12 +467,13 @@
         </div>
       </article>
       <article class="project-card">
-        <span class="status wip">In Progress</span>
-        <h3>Home Services Marketplace</h3>
-        <p>A marketplace connecting customers with service technicians. Planned features include role-based access, technician registration with location handling, service bookings, and dashboards.</p>
+        <span class="status live">Live</span>
+        <h3>FIX-IT &mdash; Home Services Marketplace</h3>
+        <p>Arabic-first marketplace for home maintenance in Luxor, Esna, Qena and Aswan. Customers share their location, the request goes to the nearest technicians, and the customer picks between the prices quoted. Role-based access for clients, technicians and admins, with technician registration, request and booking flows, and a dashboard for each role. Card and mobile-wallet checkout is built on Paymob, activation still pending.</p>
         <div class="tags">
-          <span class="tag">React</span><span class="tag">NestJS</span>
+          <span class="tag">React</span><span class="tag">NestJS</span><span class="tag">Paymob</span>
         </div>
+        <a class="card-link" href="https://fanni-marketplace.vercel.app/" target="_blank" rel="noopener">Open the live app <span aria-hidden="true">&#8599;</span></a>
       </article>
     </div>
   </div>
